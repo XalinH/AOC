@@ -1,3 +1,7 @@
+import sys
+
+sys.setrecursionlimit(5000)
+
 part1 = []
 part2 = []
 inputFile = open("2026/day_4/input.txt", "r")
@@ -7,7 +11,6 @@ for line in inputFile:
     row = []
     for i in range(len(line)):
         row.append(line[i])
-        part2.append(line[i])
     part1.append(row)
     print(row)
 inputFile.close()
@@ -18,6 +21,8 @@ print(part2)
 sum = 0
 
 letters = ["r", "o", "y", "g", "b", "v"]
+
+# problemo 1
 
 # seq = ["", ""]
 
@@ -96,6 +101,8 @@ for i in range(1, len(sol)):
     solList.append("")
 print(len(sol))
 
+
+
 def adding(index, currentArray, checkingArray):
     global solList
     gotTrue = False
@@ -105,7 +112,7 @@ def adding(index, currentArray, checkingArray):
         currentArray[index] = letters[i]
         # print(currentArray)
         if(not checkIncrement(index, currentArray, checkingArray)):
-            print(currentArray)
+            # print(currentArray)
             # print(solList)
             continue
         if(index == len(currentArray) - 1):
@@ -120,7 +127,7 @@ def adding(index, currentArray, checkingArray):
 
 
 def check(currentArray, checkingArray):
-    print(currentArray)
+    # print(currentArray)
     seqCount = 0
     # print(currentArray)
     for i in range(len(checkingArray)):
@@ -149,7 +156,8 @@ count = 2
 seq = ["", ""]
 for j in range(1, len(part2)):
     # print(seq)
-    if(adding(0, seq, part2) == True):
+    if(adding(0, seq, part2)):
+        print("worked")
         break
     seq.append("")
     count += 1
